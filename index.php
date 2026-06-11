@@ -186,8 +186,8 @@ window.addEventListener('DOMContentLoaded', function() {
 </style>
 
 <script>
-$(document).ready(function () {
-    new Swiper('.featured-products-swiper', {
+window.addEventListener('DOMContentLoaded', function() {
+     var featureProductsSwiper = new Swiper('.featured-products-swiper', {
         slidesPerView: 1.5,
         spaceBetween: 16,
         pagination: {
