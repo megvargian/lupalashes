@@ -349,6 +349,7 @@ window.addEventListener('DOMContentLoaded', function() {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     background: white;
+    width: 100%;
 }
 
 .category-item:hover {
