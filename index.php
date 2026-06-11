@@ -176,7 +176,7 @@ window.addEventListener('DOMContentLoaded', function() {
                     <div class="category-overlay">
                         <div class="category-content">
                             <h3 class="category-title">Pre-glued Clusters</h3>
-                            <p class="category-description">Convenient pre-glued clusters for easy application</p>
+                            <p class="category-description">Pre-glued clusters, 1-step application, seamless finish, mess and damage free</p>
                             <a href="/product-category/pre-glued-clusters/" class="category-btn">Shop Now</a>
                         </div>
                     </div>
