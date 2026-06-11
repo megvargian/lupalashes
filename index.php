@@ -170,6 +170,18 @@ window.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             </div>
+            <div class="category-item">
+                <div class="category-image">
+                    <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/pre-glued-clusters.png" alt="Pre-glued Clusters">
+                    <div class="category-overlay">
+                        <div class="category-content">
+                            <h3 class="category-title">Pre-glued Clusters</h3>
+                            <p class="category-description">Convenient pre-glued clusters for easy application</p>
+                            <a href="/product-category/pre-glued-clusters/" class="category-btn">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
