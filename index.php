@@ -105,7 +105,18 @@ window.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             </div>
-
+            <div class="category-item">
+                <div class="category-image">
+                    <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/pre-glued-clusters.png" alt="Pre-glued Clusters">
+                    <div class="category-overlay">
+                        <div class="category-content">
+                            <h3 class="category-title">Pre-glued Clusters</h3>
+                            <p class="category-description">Pre-glued clusters, 1-step application, seamless finish, mess and damage free</p>
+                            <a href="/product-category/pre-glued-clusters/" class="category-btn">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="category-item">
                 <div class="category-image">
                     <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/extensions-lashes.webp" alt="Extensions Lashes">
@@ -166,18 +177,6 @@ window.addEventListener('DOMContentLoaded', function() {
                             <h3 class="category-title">Glue</h3>
                             <p class="category-description">High-quality adhesives for long-lasting hold</p>
                             <a href="/product-category/glue/" class="category-btn">Shop Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="category-item">
-                <div class="category-image">
-                    <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/pre-glued-clusters.png" alt="Pre-glued Clusters">
-                    <div class="category-overlay">
-                        <div class="category-content">
-                            <h3 class="category-title">Pre-glued Clusters</h3>
-                            <p class="category-description">Pre-glued clusters, 1-step application, seamless finish, mess and damage free</p>
-                            <a href="/product-category/pre-glued-clusters/" class="category-btn">Shop Now</a>
                         </div>
                     </div>
                 </div>
