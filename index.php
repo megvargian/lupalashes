@@ -85,12 +85,13 @@ window.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <!-- Featured Products Swiper -->
-<section class="featured-products-section">
+<section class="products-section featured-products-section">
     <div class="container">
         <div class="section-header">
-            <h2 class="section-title">Featured Products</h2>
-            <p class="section-subtitle">Handpicked favourites just for you</p>
-            <a href="<?php echo get_permalink(woocommerce_get_page_id('shop')); ?>" class="view-all-link">View All</a>
+            <div>
+                <span class="section-subtitle">Our Selection</span>
+                <h2 class="section-title">Featured Products</h2>
+            </div>
         </div>
         <div class="swiper featured-products-swiper">
             <div class="swiper-wrapper">
@@ -157,36 +158,6 @@ window.addEventListener('DOMContentLoaded', function() {
 </section>
 
 <style>
-.featured-products-section {
-    padding: 70px 0 60px;
-    background: #fff;
-}
-
-.featured-products-section .section-header {
-    position: relative;
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.featured-products-section .view-all-link {
-    display: inline-block;
-    margin-top: 14px;
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #d1c2b4;
-    text-decoration: none;
-    border-bottom: 1px solid #d1c2b4;
-    padding-bottom: 2px;
-    transition: color 0.2s, border-color 0.2s;
-}
-
-.featured-products-section .view-all-link:hover {
-    color: #b8a494;
-    border-color: #b8a494;
-}
-
 .featured-products-swiper {
     position: relative;
     padding-bottom: 50px;
@@ -194,32 +165,21 @@ window.addEventListener('DOMContentLoaded', function() {
 
 .featured-products-swiper .swiper-button-next,
 .featured-products-swiper .swiper-button-prev {
-    color: #d1c2b4;
-    background: #fff;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-    top: 40%;
+    color: #1a1a1a;
+    top: 38%;
 }
 
 .featured-products-swiper .swiper-button-next::after,
 .featured-products-swiper .swiper-button-prev::after {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
 }
 
-.featured-products-swiper .swiper-button-next { right: -4px; }
-.featured-products-swiper .swiper-button-prev { left: -4px; }
-
 .featured-products-swiper .swiper-pagination-bullet-active {
-    background: #d1c2b4;
+    background: #1a1a1a;
 }
 
 @media (max-width: 768px) {
-    .featured-products-section {
-        padding: 50px 0 40px;
-    }
     .featured-products-swiper .swiper-button-next,
     .featured-products-swiper .swiper-button-prev {
         display: none;
@@ -228,15 +188,10 @@ window.addEventListener('DOMContentLoaded', function() {
 </style>
 
 <script>
-window.addEventListener('DOMContentLoaded', function () {
+$(document).ready(function () {
     new Swiper('.featured-products-swiper', {
-        slidesPerView: 1.2,
+        slidesPerView: 1.5,
         spaceBetween: 20,
-        loop: true,
-        autoplay: {
-            delay: 3500,
-            disableOnInteraction: false,
-        },
         pagination: {
             el: '.fp-pagination',
             clickable: true,
@@ -246,8 +201,8 @@ window.addEventListener('DOMContentLoaded', function () {
             prevEl: '.fp-prev',
         },
         breakpoints: {
-            576: { slidesPerView: 2, spaceBetween: 20 },
-            768: { slidesPerView: 3, spaceBetween: 24 },
+            576:  { slidesPerView: 2, spaceBetween: 20 },
+            768:  { slidesPerView: 3, spaceBetween: 24 },
             1024: { slidesPerView: 4, spaceBetween: 28 },
             1280: { slidesPerView: 5, spaceBetween: 28 },
         },
