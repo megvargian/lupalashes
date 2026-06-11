@@ -84,6 +84,177 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+<!-- Featured Products Swiper -->
+<section class="featured-products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Handpicked favourites just for you</p>
+            <a href="<?php echo get_permalink(woocommerce_get_page_id('shop')); ?>" class="view-all-link">View All</a>
+        </div>
+        <div class="swiper featured-products-swiper">
+            <div class="swiper-wrapper">
+                <?php
+                $fp_args = array(
+                    'post_type'      => 'product',
+                    'posts_per_page' => 10,
+                    'orderby'        => 'rand',
+                    'post_status'    => 'publish',
+                );
+                $fp_products = new WP_Query($fp_args);
+                if ($fp_products->have_posts()) :
+                    while ($fp_products->have_posts()) : $fp_products->the_post();
+                        global $product;
+                        $gallery_ids  = $product->get_gallery_image_ids();
+                        $hover_image  = !empty($gallery_ids) ? wp_get_attachment_image_url($gallery_ids[0], 'medium') : '';
+                ?>
+                <div class="swiper-slide">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <div class="product-image">
+                                <?php if (has_post_thumbnail()) : ?>
+                                    <img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'medium'); ?>" alt="<?php the_title_attribute(); ?>" class="main-image">
+                                    <?php if ($hover_image) : ?>
+                                        <img src="<?php echo esc_url($hover_image); ?>" alt="<?php the_title_attribute(); ?>" class="hover-image">
+                                    <?php endif; ?>
+                                <?php endif; ?>
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn search-btn quick-view-btn" data-product-id="<?php echo get_the_ID(); ?>" title="Quick View">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                                <button class="action-btn add-btn ajax-add-to-cart" data-product-id="<?php echo get_the_ID(); ?>" title="Add to Cart">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <?php
+                            $product_categories = get_the_terms(get_the_ID(), 'product_cat');
+                            if ($product_categories && !is_wp_error($product_categories)) {
+                                $first_cat = $product_categories[0];
+                                echo '<p class="product-vendor"><a href="' . esc_url(get_term_link($first_cat)) . '">' . esc_html($first_cat->name) . '</a></p>';
+                            }
+                            ?>
+                            <h3 class="product-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                            <div class="product-price-wrapper">
+                                <span class="product-price"><?php echo $product->get_price_html(); ?></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php
+                    endwhile;
+                    wp_reset_postdata();
+                endif;
+                ?>
+            </div>
+            <div class="swiper-button-next fp-next"></div>
+            <div class="swiper-button-prev fp-prev"></div>
+            <div class="swiper-pagination fp-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<style>
+.featured-products-section {
+    padding: 70px 0 60px;
+    background: #fff;
+}
+
+.featured-products-section .section-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.featured-products-section .view-all-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d1c2b4;
+    text-decoration: none;
+    border-bottom: 1px solid #d1c2b4;
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.featured-products-section .view-all-link:hover {
+    color: #b8a494;
+    border-color: #b8a494;
+}
+
+.featured-products-swiper {
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.featured-products-swiper .swiper-button-next,
+.featured-products-swiper .swiper-button-prev {
+    color: #d1c2b4;
+    background: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    top: 40%;
+}
+
+.featured-products-swiper .swiper-button-next::after,
+.featured-products-swiper .swiper-button-prev::after {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.featured-products-swiper .swiper-button-next { right: -4px; }
+.featured-products-swiper .swiper-button-prev { left: -4px; }
+
+.featured-products-swiper .swiper-pagination-bullet-active {
+    background: #d1c2b4;
+}
+
+@media (max-width: 768px) {
+    .featured-products-section {
+        padding: 50px 0 40px;
+    }
+    .featured-products-swiper .swiper-button-next,
+    .featured-products-swiper .swiper-button-prev {
+        display: none;
+    }
+}
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+    new Swiper('.featured-products-swiper', {
+        slidesPerView: 1.2,
+        spaceBetween: 20,
+        loop: true,
+        autoplay: {
+            delay: 3500,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.fp-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '.fp-next',
+            prevEl: '.fp-prev',
+        },
+        breakpoints: {
+            576: { slidesPerView: 2, spaceBetween: 20 },
+            768: { slidesPerView: 3, spaceBetween: 24 },
+            1024: { slidesPerView: 4, spaceBetween: 28 },
+            1280: { slidesPerView: 5, spaceBetween: 28 },
+        },
+    });
+});
+</script>
+
 <!-- Categories Section -->
 <section class="categories-section">
     <div class="container">
