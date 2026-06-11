@@ -87,11 +87,9 @@ window.addEventListener('DOMContentLoaded', function() {
 <!-- Featured Products Swiper -->
 <section class="products-section featured-products-section">
     <div class="container">
-        <div class="section-header">
-            <div>
-                <span class="section-subtitle">Our Selection</span>
-                <h2 class="section-title">Featured Products</h2>
-            </div>
+        <div class="section-header" style="text-align:center; justify-content:center; flex-direction:column; align-items:center;">
+            <span class="section-subtitle">Our Selection</span>
+            <h2 class="section-title">Featured Products</h2>
         </div>
         <div class="swiper featured-products-swiper">
             <div class="swiper-wrapper">
@@ -191,7 +189,7 @@ window.addEventListener('DOMContentLoaded', function() {
 $(document).ready(function () {
     new Swiper('.featured-products-swiper', {
         slidesPerView: 1.5,
-        spaceBetween: 20,
+        spaceBetween: 16,
         pagination: {
             el: '.fp-pagination',
             clickable: true,
@@ -201,10 +199,8 @@ $(document).ready(function () {
             prevEl: '.fp-prev',
         },
         breakpoints: {
-            576:  { slidesPerView: 2, spaceBetween: 20 },
-            768:  { slidesPerView: 3, spaceBetween: 24 },
-            1024: { slidesPerView: 4, spaceBetween: 28 },
-            1280: { slidesPerView: 5, spaceBetween: 28 },
+            768:  { slidesPerView: 3, spaceBetween: 22 },
+            1024: { slidesPerView: 5, spaceBetween: 26 },
         },
     });
 });
