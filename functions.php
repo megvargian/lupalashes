@@ -270,14 +270,14 @@ function custom_require_billing_phone( $fields ) {
     return $fields;
 }
 // Limit WooCommerce to only one coupon code per order.
-add_filter('woocommerce_coupon_is_valid', function ($valid, $coupon) {
+// add_filter('woocommerce_coupon_is_valid', function ($valid, $coupon) {
 
-    if (WC()->cart && !empty(WC()->cart->get_applied_coupons())) {
-        throw new Exception(
-            __('You can only use one coupon code per order.', 'woocommerce')
-        );
-    }
+//     if (WC()->cart && !empty(WC()->cart->get_applied_coupons())) {
+//         throw new Exception(
+//             __('You can only use one coupon code per order.', 'woocommerce')
+//         );
+//     }
 
-    return $valid;
+//     return $valid;
 
-}, 10, 2);
+// }, 10, 2);
