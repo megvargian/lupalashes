@@ -216,6 +216,30 @@ window.addEventListener('DOMContentLoaded', function() {
         <div class="categories-grid">
             <div class="category-item">
                 <div class="category-image">
+                    <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/organise.png" alt="ORGANISÉ">
+                    <div class="category-overlay">
+                        <div class="category-content">
+                            <h3 class="category-title">ORGANISÉ </h3>
+                            <p class="category-description">Keep your space organized and clutter-free</p>
+                            <a href="/product-category/organise/" class="category-btn">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category-item">
+                <div class="category-image">
+                    <img src="https://lupalashes.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-07-at-8.59.21-PM-4.jpeg" alt="CHRISTMAS BUNDLES">
+                    <div class="category-overlay">
+                        <div class="category-content">
+                            <h3 class="category-title">CHRISTMAS BUNDLES</h3>
+                            <p class="category-description">Perfect gifts for the holiday season</p>
+                            <a href="/product-category/christmas_bundles/" class="category-btn">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category-item">
+                <div class="category-image">
                     <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/faux-mink.webp" alt="Faux Mink">
                     <div class="category-overlay">
                         <div class="category-content">
@@ -294,30 +318,6 @@ window.addEventListener('DOMContentLoaded', function() {
                             <h3 class="category-title">Glue</h3>
                             <p class="category-description">High-quality adhesives for long-lasting hold</p>
                             <a href="/product-category/glue/" class="category-btn">Shop Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="category-item">
-                <div class="category-image">
-                    <img src="https://lupalashes.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-07-at-10.46.28-PM-1.jpeg" alt="ORGANISÉ">
-                    <div class="category-overlay">
-                        <div class="category-content">
-                            <h3 class="category-title">ORGANISÉ </h3>
-                            <p class="category-description">Keep your space organized and clutter-free</p>
-                            <a href="/product-category/organise/" class="category-btn">Shop Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="category-item">
-                <div class="category-image">
-                    <img src="https://lupalashes.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-07-at-10.46.28-PM.jpeg" alt="CHRISTMAS BUNDLES">
-                    <div class="category-overlay">
-                        <div class="category-content">
-                            <h3 class="category-title">CHRISTMAS BUNDLES</h3>
-                            <p class="category-description">Perfect gifts for the holiday season</p>
-                            <a href="/product-category/christmas_bundles/" class="category-btn">Shop Now</a>
                         </div>
                     </div>
                 </div>
@@ -472,27 +472,58 @@ window.addEventListener('DOMContentLoaded', function() {
     }
 
     .categories-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
         padding: 0 15px;
     }
 
     .category-image {
-        height: 280px;
+        height: 240px;
+    }
+
+    .category-content {
+        padding: 14px;
     }
 
     .category-title {
-        font-size: 20px;
+        font-size: 18px;
+        margin-bottom: 16px;
     }
 
     .category-description {
-        font-size: 14px;
+        display: none;
+    }
+
+    .category-btn {
+        padding: 10px 20px;
+        font-size: 12px;
     }
 }
 
 @media (max-width: 480px) {
     .categories-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .category-image {
+        height: 190px;
+    }
+
+    .category-content {
+        padding: 10px;
+    }
+
+    .category-title {
+        font-size: 14px;
+        margin-bottom: 12px;
+        line-height: 1.3;
+    }
+
+    .category-btn {
+        padding: 7px 12px;
+        font-size: 9px;
+        letter-spacing: 0.5px;
     }
 
     .section-header {
