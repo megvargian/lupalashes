@@ -298,6 +298,30 @@ window.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             </div>
+            <div class="category-item">
+                <div class="category-image">
+                    <img src="https://lupalashes.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-07-at-10.46.28-PM-1.jpeg" alt="ORGANISÉ">
+                    <div class="category-overlay">
+                        <div class="category-content">
+                            <h3 class="category-title">ORGANISÉ </h3>
+                            <p class="category-description">Keep your space organized and clutter-free</p>
+                            <a href="/product-category/organise/" class="category-btn">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="category-item">
+                <div class="category-image">
+                    <img src="https://lupalashes.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-07-at-10.46.28-PM.jpeg" alt="CHRISTMAS BUNDLES">
+                    <div class="category-overlay">
+                        <div class="category-content">
+                            <h3 class="category-title">CHRISTMAS BUNDLES</h3>
+                            <p class="category-description">Perfect gifts for the holiday season</p>
+                            <a href="/product-category/christmas_bundles/" class="category-btn">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>

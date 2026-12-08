@@ -18,6 +18,9 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 $product_id = $product->get_id();
 $attachment_ids = $product->get_gallery_image_ids();
 $first_gallery_image = ! empty( $attachment_ids ) ? wp_get_attachment_image_url( $attachment_ids[0], 'woocommerce_thumbnail' ) : '';
+
+// Products with a color choice must be configured on their single product page.
+$requires_color_choice = function_exists( 'lupalashes_product_has_color_choice' ) && lupalashes_product_has_color_choice( $product );
 ?>
 
 <div <?php wc_product_class( 'modern-product-card', $product ); ?>>
@@ -67,9 +70,15 @@ $first_gallery_image = ! empty( $attachment_ids ) ? wp_get_attachment_image_url(
 
 				// Add to cart button
 				if ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
-					echo '<button class="quick-action-btn ajax-add-to-cart" data-product-id="' . esc_attr( $product_id ) . '" title="Add to Cart">
-							<i class="fas fa-plus"></i>
-						</button>';
+					if ( $requires_color_choice ) {
+						echo '<a class="quick-action-btn" href="' . esc_url( $product->get_permalink() ) . '" title="' . esc_attr__( 'Choose Color', 'wp-bootstrap-starter' ) . '">
+								<i class="fas fa-palette"></i>
+							</a>';
+					} else {
+						echo '<button class="quick-action-btn ajax-add-to-cart" data-product-id="' . esc_attr( $product_id ) . '" title="Add to Cart">
+								<i class="fas fa-plus"></i>
+							</button>';
+					}
 				}
 
 				// Wishlist button (if plugin available)
@@ -83,7 +92,11 @@ $first_gallery_image = ! empty( $attachment_ids ) ? wp_get_attachment_image_url(
 			<div class="product-add-to-cart-hover">
 				<?php
 				if ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
-					echo '<button class="button ajax-add-to-cart" data-product-id="' . esc_attr( $product_id ) . '">Add to Cart</button>';
+					if ( $requires_color_choice ) {
+						echo '<a class="button" href="' . esc_url( $product->get_permalink() ) . '">' . esc_html__( 'Choose Color', 'wp-bootstrap-starter' ) . '</a>';
+					} else {
+						echo '<button class="button ajax-add-to-cart" data-product-id="' . esc_attr( $product_id ) . '">Add to Cart</button>';
+					}
 				} else {
 					woocommerce_template_loop_add_to_cart();
 				}

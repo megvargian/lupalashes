@@ -71,6 +71,9 @@ function ajax_quick_view_product() {
         return;
     }
 
+    // Products with a color choice have to be configured on the product page.
+    $requires_color_choice = function_exists('lupalashes_product_has_color_choice') && lupalashes_product_has_color_choice($product);
+
     ob_start();
     ?>
     <div class="quick-view-product">
@@ -132,15 +135,21 @@ function ajax_quick_view_product() {
                     <?php endif; ?>
 
                     <?php if ($product->is_type('simple') && $product->is_purchasable() && $product->is_in_stock()) : ?>
-                        <div class="quantity-add-to-cart">
-                            <div class="quantity-selector mb-3">
-                                <label for="quick-view-quantity">Quantity:</label>
-                                <input type="number" id="quick-view-quantity" class="qty form-control" min="1" value="1" style="width: 80px; display: inline-block;">
+                        <?php if ($requires_color_choice) : ?>
+                            <a class="btn btn-primary btn-lg" href="<?php echo esc_url($product->get_permalink()); ?>">
+                                <i class="fas fa-palette"></i> <?php esc_html_e('Choose Color', 'wp-bootstrap-starter'); ?>
+                            </a>
+                        <?php else : ?>
+                            <div class="quantity-add-to-cart">
+                                <div class="quantity-selector mb-3">
+                                    <label for="quick-view-quantity">Quantity:</label>
+                                    <input type="number" id="quick-view-quantity" class="qty form-control" min="1" value="1" style="width: 80px; display: inline-block;">
+                                </div>
+                                <button class="btn btn-primary btn-lg ajax-add-to-cart" data-product-id="<?php echo esc_attr($product_id); ?>">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
                             </div>
-                            <button class="btn btn-primary btn-lg ajax-add-to-cart" data-product-id="<?php echo esc_attr($product_id); ?>">
-                                <i class="fas fa-shopping-cart"></i> Add to Cart
-                            </button>
-                        </div>
+                        <?php endif; ?>
                     <?php elseif (!$product->is_in_stock()) : ?>
                         <p class="out-of-stock">Out of stock</p>
                     <?php endif; ?>

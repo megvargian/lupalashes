@@ -148,7 +148,7 @@ function wp_bootstrap_starter_scripts()
 
     // Load WooCommerce Modern Styles
     if ( class_exists( 'WooCommerce' ) ) {
-        wp_enqueue_style('woocommerce-modern-style', get_template_directory_uri() . '/inc/assets/css/woocommerce-modern.css', array(), '1.42');
+        wp_enqueue_style('woocommerce-modern-style', get_template_directory_uri() . '/inc/assets/css/woocommerce-modern.css', array(), '1.43');
     }
 
     wp_enqueue_script('jquery');
@@ -179,6 +179,11 @@ function wp_bootstrap_starter_scripts()
             'ajax_url' => admin_url('admin-ajax.php'),
             'wc_ajax_url' => WC_AJAX::get_endpoint('%%endpoint%%')
         ));
+
+        // Color picker shown under the price on single product pages
+        if ( is_product() ) {
+            wp_enqueue_script('lupalashes-color-picker', get_template_directory_uri() . '/inc/assets/js/woocommerce-color-picker.js', array('jquery'), '1.0', true);
+        }
     }
 }
 add_action('wp_enqueue_scripts', 'wp_bootstrap_starter_scripts');
@@ -251,6 +256,7 @@ add_action( 'wp', 'remove_woocommerce_default_related_products' );
 // Include WooCommerce AJAX functions
 if ( class_exists( 'WooCommerce' ) ) {
     require_once get_template_directory() . '/inc/woocommerce-ajax-functions.php';
+    require_once get_template_directory() . '/inc/woocommerce-color-picker.php';
 }
 
 // make the phone number required in the checkout page woocommerce classic checkout page
