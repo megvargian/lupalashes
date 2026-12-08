@@ -148,7 +148,7 @@ function wp_bootstrap_starter_scripts()
 
     // Load WooCommerce Modern Styles
     if ( class_exists( 'WooCommerce' ) ) {
-        wp_enqueue_style('woocommerce-modern-style', get_template_directory_uri() . '/inc/assets/css/woocommerce-modern.css', array(), '1.41');
+        wp_enqueue_style('woocommerce-modern-style', get_template_directory_uri() . '/inc/assets/css/woocommerce-modern.css', array(), '1.42');
     }
 
     wp_enqueue_script('jquery');

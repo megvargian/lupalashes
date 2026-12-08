@@ -150,6 +150,30 @@ if ( post_password_required() ) {
 	</div>
 	<?php endif; ?>
 
+	<!-- Product Attributes (Additional Information) Section -->
+	<?php if ( $product->has_attributes() ) : ?>
+	<div class="product-attributes-section">
+		<div class="row">
+			<div class="col-12">
+				<div class="product-attributes-wrapper">
+					<h3 class="section-title">
+						<?php echo esc_html( apply_filters( 'woocommerce_product_additional_information_heading', __( 'Additional Information', 'wp-bootstrap-starter' ) ) ); ?>
+					</h3>
+					<div class="product-attributes-content">
+						<?php
+						/**
+						 * Renders the same attribute table WooCommerce uses in its
+						 * "Additional information" tab (attributes, weight, dimensions).
+						 */
+						do_action( 'woocommerce_product_additional_information', $product );
+						?>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<?php endif; ?>
+
 	<!-- Related Products Section -->
 	<div class="related-products-section">
 		<div class="row">

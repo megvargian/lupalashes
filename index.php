@@ -214,7 +214,6 @@ window.addEventListener('DOMContentLoaded', function() {
             <p class="section-subtitle">Discover our premium lash collections</p>
         </div>
         <div class="categories-grid">
-
             <div class="category-item">
                 <div class="category-image">
                     <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/faux-mink.webp" alt="Faux Mink">
@@ -251,7 +250,6 @@ window.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             </div>
-
             <div class="category-item">
                 <div class="category-image">
                     <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/real-mink.webp" alt="Real Mink">
@@ -264,7 +262,6 @@ window.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             </div>
-
             <div class="category-item">
                 <div class="category-image">
                     <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/gift-sets.webp" alt="Gift Sets">
@@ -277,7 +274,6 @@ window.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             </div>
-
             <div class="category-item">
                 <div class="category-image">
                     <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/tools.webp" alt="Tools">
@@ -290,7 +286,6 @@ window.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             </div>
-
             <div class="category-item">
                 <div class="category-image">
                     <img src="<?php echo get_template_directory_uri(); ?>/inc/assets/images/glue-3.webp" alt="Glue">
